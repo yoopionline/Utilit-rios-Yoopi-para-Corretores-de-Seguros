@@ -5,15 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yoopi | Ferramentas para Corretores</title>
     <style>
-        :root { --verde: #39FF14; --preto: #000000; --cinza: #1a1a1a; }
+        :root { --verde: #39FF14; --preto: #000000; --cinza: #1a1a1a; --vermelho: #ff4d4d; }
         body { background-color: var(--preto); color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
         .card { background: var(--cinza); border: 1px solid var(--verde); padding: 20px; border-radius: 12px; width: 100%; max-width: 400px; margin-bottom: 20px; box-shadow: 0 0 15px rgba(57, 255, 20, 0.2); }
         h1, h2 { color: var(--verde); text-align: center; }
         label { display: block; margin: 10px 0 5px; font-size: 14px; }
-        input, select { width: 100%; padding: 10px; border-radius: 5px; border: none; margin-bottom: 10px; box-sizing: border-box; }
+        input, select { width: 100%; padding: 10px; border-radius: 5px; border: none; margin-bottom: 10px; box-sizing: border-box; background: #222; color: white; }
         button { width: 100%; background: var(--verde); color: black; border: none; padding: 12px; font-weight: bold; border-radius: 5px; cursor: pointer; margin-top: 10px; }
         button:hover { background: #32cd32; }
-        #resultado { margin-top: 15px; font-weight: bold; text-align: center; color: var(--verde); font-size: 1.2em; }
+        
+        /* Ajuste aqui para o resultado começar invisível ou sem cor definida fixamente */
+        #resultado { margin-top: 15px; font-weight: bold; text-align: center; font-size: 1.2em; min-height: 50px; }
+        
+        /* Classe para o texto de perda */
+        .texto-perda { color: var(--vermelho); }
+        
         .logo { font-size: 32px; font-weight: bold; margin-bottom: 20px; }
     </style>
 </head>
@@ -44,8 +50,15 @@
         function calcular() {
             const qtd = document.getElementById('qtd').value;
             const valor = document.getElementById('valor').value;
-            const perdaAnual = (qtd * 0.15) * valor * 12;
-            document.getElementById('resultado').innerHTML = "Você deixa de ganhar:<br>R$ " + perdaAnual.toLocaleString('pt-BR') + " /ano";
+            
+            if(qtd && valor) {
+                const perdaAnual = (qtd * 0.15) * valor * 12;
+                // Adicionamos a classe 'texto-perda' para ficar vermelho
+                document.getElementById('resultado').innerHTML = `<span class="texto-perda">Você deixa de ganhar:<br>R$ ${perdaAnual.toLocaleString('pt-BR')} /ano</span>`;
+            } else {
+                document.getElementById('resultado').innerHTML = "Preencha os campos!";
+                document.getElementById('resultado').style.color = "white";
+            }
         }
 
         function gerarZap() {
@@ -56,6 +69,5 @@
             window.open(`https://wa.me/55${fone}?text=${encodeURIComponent(msg)}`, '_blank');
         }
     </script>
-
 </body>
 </html>
